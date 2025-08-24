@@ -1,0 +1,165 @@
+{
+  "proposedEvent": {
+    "intent": "ContractFormation",
+    "instruction": [
+      {
+        "primitiveInstruction": {
+          "contractFormation": {
+            "legalAgreement": [
+              {
+                "agreementDate": "2003-10-01",
+                "legalAgreementIdentification": {
+                  "agreementName": {
+                    "agreementType": "MasterAgreement",
+                    "masterAgreementType": {
+                      "value": "ISDAMaster",
+                      "meta": {
+                        "scheme": "http://dtcc.com/coding-scheme/master-agreement-type"
+                      }
+                    }
+                  },
+                  "vintage": 2016
+                },
+                "contractualParty": [
+                  {
+                    "globalReference": "50f20d5",
+                    "externalReference": "DTCCDEMO0321"
+                  },
+                  {
+                    "globalReference": "50f24f8",
+                    "externalReference": "DTCCDEMO0456"
+                  }
+                ],
+                "meta": {
+                  "globalKey": "486954bd"
+                },
+                "extensions": {
+                  "internalDeskId": "CREDIT_NY_DESK_01",
+                  "regulatoryCode": "MiFIDII-PostTrade",
+                  "customAgreementTag": "OTC-Custom-Legal"
+                }
+              }
+            ]
+          }
+        },
+        "before": {
+          "value": {
+            "trade": {
+              "product": {
+                "taxonomy": [
+                  {
+                    "source": "ISDA",
+                    "productQualifier": "CreditDefaultSwap_SingleName"
+                  }
+                ],
+                "extensions": {
+                  "productVariant": "EmergingMarketCDS",
+                  "exoticFeature": "StepUpCoupon",
+                  "reportingJurisdiction": "CFTC"
+                },
+                "economicTerms": {
+                  "effectiveDate": {
+                    "adjustableDate": {
+                      "unadjustedDate": "2017-05-31"
+                    }
+                  },
+                  "terminationDate": {
+                    "adjustableDate": {
+                      "unadjustedDate": "2022-03-20"
+                    }
+                  },
+                  "extensions": {
+                    "collateralOptimizationFlag": true,
+                    "linkedPortfolioId": "Portfolio-789",
+                    "valuationAdjustment": {
+                      "CVA": 12000.5,
+                      "DVA": -3500.25
+                    }
+                  }
+                }
+              },
+              "counterparty": [
+                {
+                  "role": "Party1",
+                  "partyReference": {
+                    "globalReference": "50f20d5",
+                    "externalReference": "DTCCDEMO0321"
+                  },
+                  "extensions": {
+                    "internalRiskRating": "BBB+",
+                    "leverageRatio": 12.4
+                  }
+                },
+                {
+                  "role": "Party2",
+                  "partyReference": {
+                    "globalReference": "50f24f8",
+                    "externalReference": "DTCCDEMO0456"
+                  },
+                  "extensions": {
+                    "internalRiskRating": "A-",
+                    "onboardingRegion": "APAC"
+                  }
+                }
+              ],
+              "extensions": {
+                "tradeWorkflow": {
+                  "initiatorSystem": "FrontOfficeOMS",
+                  "downstreamConsumers": [
+                    "RiskEngine",
+                    "FinanceLedger"
+                  ],
+                  "customTags": {
+                    "bookingLocation": "NYC",
+                    "strategyCode": "HY_SPREAD_PLAY"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "messageInformation": {
+    "messageId": {
+      "value": "MKREQ1f",
+      "meta": {
+        "scheme": "perFpMLReqmt"
+      }
+    },
+    "extensions": {
+      "messagePriority": "HIGH",
+      "retryCount": 0,
+      "originSystem": "TradeCaptureAPI"
+    }
+  },
+  "workflowState": {
+    "workflowStatus": "Submitted",
+    "extensions": {
+      "slaBreachFlag": false,
+      "customWorkflowStage": "PreClearingValidation",
+      "kpiMetrics": {
+        "approvalLatencyMs": 230,
+        "reconciliationStatus": "Pending"
+      }
+    }
+  },
+  "extensions": {
+    "governance": {
+      "extensionOwner": "CDM-Architecture-Team",
+      "lastReviewed": "2025-08-20",
+      "approvedBy": "CDM-Steering-Committee"
+    },
+    "audit": {
+      "createdBy": "pavan.palle",
+      "createdDateTime": "2025-08-24T14:20:00Z",
+      "changeLog": [
+        {
+          "changeType": "ExtensionAdded",
+          "details": "Added internalDeskId, risk metrics, workflow KPIs"
+        }
+      ]
+    }
+  }
+}
